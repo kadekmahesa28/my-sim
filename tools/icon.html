@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: 'PlusJakarta';
+    src: url('file:///C:/PemogramanMobile/MySIM/assets/fonts/PlusJakartaSans-800.ttf') format('truetype');
+    font-weight: 800;
+  }
+  html, body {
+    margin: 0; padding: 0; width: 1024px; height: 1024px; overflow: hidden;
+    background: #E4EBF5;
+  }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'PlusJakarta', 'Segoe UI', sans-serif;
+  }
+  .tile {
+    width: 660px; height: 660px; border-radius: 176px; background: #E4EBF5;
+    box-shadow: -26px -26px 56px #FFFFFF, 30px 30px 60px rgba(163, 177, 198, 0.78);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .disc {
+    width: 452px; height: 452px; border-radius: 50%; background: #E4EBF5;
+    box-shadow: inset 11px 11px 26px rgba(163, 177, 198, 0.92),
+                inset -11px -11px 26px #FFFFFF;
+    position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  .letter {
+    font-size: 330px; font-weight: 800; color: #4F5BD5; line-height: 1;
+    transform: translateY(-18px); letter-spacing: -12px; margin-left: -10px;
+  }
+  .road {
+    position: absolute; bottom: 104px; width: 96px; height: 14px;
+    border-radius: 7px; background: #4F5BD5; opacity: 0.9;
+  }
+  .road::after {
+    content: ''; position: absolute; left: 34px; top: 28px; width: 28px; height: 14px;
+    border-radius: 7px; background: #4F5BD5; opacity: 0.45;
+  }
+</style>
+</head>
+<body>
+  <div class="tile">
+    <div class="disc">
+      <div class="letter">S</div>
+      <div class="road"></div>
+    </div>
+  </div>
+</body>
+</html>
