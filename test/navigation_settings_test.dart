@@ -222,4 +222,46 @@ void main() {
     expect(find.text('Simulasi Ujian'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('beranda: shortcut Tambah Soal membuka form soal', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    tester.view.physicalSize = const Size(360, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      SimTeoriApp(
+        questionRepository: FakeQuestionRepository(buildBank()),
+        resultRepository: FakeResultRepository(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Tambah Soal'), findsOneWidget);
+    expect(find.text('Latihan per Kategori'), findsOneWidget);
+
+    final addQuestionTop = tester.getTopLeft(find.text('Tambah Soal')).dy;
+    final categoryTop = tester.getTopLeft(find.text('Prioritas')).dy;
+    final practiceTop = tester.getTopLeft(find.text('Latihan per Kategori')).dy;
+    expect(addQuestionTop, greaterThan(categoryTop));
+    expect(addQuestionTop, lessThan(practiceTop));
+
+    await tester.tap(find.text('Tambah Soal'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Simpan Soal'), findsOneWidget);
+    expect(find.text('Kategori'), findsOneWidget);
+    expect(find.text('Pertanyaan'), findsOneWidget);
+    expect(find.byType(FloatingNavBar), findsNothing);
+
+    await tester.tap(find.byTooltip('Kembali'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Simulasi Ujian'), findsOneWidget);
+    expect(find.byType(FloatingNavBar), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

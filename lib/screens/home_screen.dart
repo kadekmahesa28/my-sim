@@ -75,6 +75,11 @@ class _HomeScreenState extends State<HomeScreen> {
         .pushNamed(AppRoutes.questionBank, arguments: category);
   }
 
+  void _openAddQuestion() {
+    Navigator.of(context)
+        .pushNamed(AppRoutes.questionForm, arguments: const QuestionFormArgs());
+  }
+
   void _openPractice() {
     final callback = widget.onOpenPractice;
     if (callback != null) {
@@ -193,6 +198,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     ],
                   ),
                 ),
+              const SizedBox(height: 14),
+              _AddQuestionShortcut(onTap: _openAddQuestion),
               const SizedBox(height: AppSpacing.cardGap),
               _PracticeBanner(onTap: _openPractice),
               const SizedBox(height: AppSpacing.cardGap),
@@ -501,6 +508,67 @@ class _CategoryCard extends StatelessWidget {
                   ),
                 ),
             ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AddQuestionShortcut extends StatelessWidget {
+  const _AddQuestionShortcut({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    final textTheme = Theme.of(context).textTheme;
+
+    return NeuCard(
+      accentStripe: palette.accent,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      onTap: onTap,
+      semanticLabel: 'Tambah soal baru ke bank soal',
+      child: Row(
+        children: <Widget>[
+          const NeuIconBadge(
+            icon: Icons.post_add_rounded,
+            size: 42,
+            iconSize: 21,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  'Tambah Soal',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.titleMedium?.copyWith(fontSize: 16),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'Buat soal baru untuk bank soal',
+                  maxLines: 2,
+                  style: textTheme.bodySmall?.copyWith(
+                    color: palette.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          NeuSurface(
+            depth: NeuDepth.insetSm,
+            radius: AppRadius.pill,
+            color: palette.surfaceDeep,
+            width: 34,
+            height: 34,
+            child: Center(
+              child: Icon(Icons.add_rounded, size: 19, color: palette.accent),
+            ),
           ),
         ],
       ),

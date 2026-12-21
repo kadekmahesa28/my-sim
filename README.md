@@ -29,6 +29,7 @@ navigation melayang, serta halaman Pengaturan (tema, versi, aturan, hapus riwaya
 
 **Wajib**
 - Bank soal CRUD (tambah, lihat, edit, hapus) dengan pencarian dan filter kategori.
+- Shortcut Tambah Soal di Beranda untuk membuat soal baru langsung dari halaman utama.
 - Validasi form soal: pertanyaan, 4 pilihan, kunci jawaban, kategori, pembahasan.
 - Simulasi ujian: **30 soal** (10 Rambu, 10 Etika, 10 Prioritas), acak, tanpa duplikat.
 - Timer **30 menit** berbasis jam dinding, auto-finish saat waktu habis.
