@@ -38,7 +38,8 @@ navigation melayang, serta halaman Pengaturan (tema, versi, aturan, hapus riwaya
 - Riwayat skor persisten + statistik (percobaan, skor terbaik, rata-rata, lulus).
 - Empty/loading/error state, dialog konfirmasi, SnackBar.
 - Light & dark mode dengan tema neumorphism.
-- Bottom navigation melayang: Beranda, Bank Soal, Latihan, Riwayat, Pengaturan.
+- Bottom navigation melayang: Beranda, Bank Soal, Latihan (tombol utama menonjol),
+  Riwayat, Pengaturan.
 
 **Bonus**
 - Latihan per kategori tanpa timer, pembahasan langsung setelah menjawab.

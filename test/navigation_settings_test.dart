@@ -12,6 +12,7 @@ import 'package:simteori/screens/question_bank_screen.dart';
 import 'package:simteori/screens/settings_screen.dart';
 import 'package:simteori/theme/app_theme.dart';
 import 'package:simteori/widgets/floating_nav_bar.dart';
+import 'package:simteori/widgets/neu/neu_pressable.dart';
 
 import 'helpers/fake_questions.dart';
 import 'helpers/fake_repositories.dart';
@@ -128,6 +129,26 @@ void main() {
 
     expect(find.text('Simulasi Ujian'), findsOneWidget);
     expect(find.byType(FloatingNavBar), findsOneWidget);
+    expect(find.byTooltip('Pengaturan'), findsNothing);
+
+    Finder navItem(String label) => find.descendant(
+      of: find.byType(FloatingNavBar),
+      matching: find.text(label),
+    );
+
+    final prominentItem = tester.getSize(
+      find
+          .ancestor(of: navItem('Latihan'), matching: find.byType(NeuPressable))
+          .first,
+    );
+    final regularItem = tester.getSize(
+      find
+          .ancestor(of: navItem('Beranda'), matching: find.byType(NeuPressable))
+          .first,
+    );
+    expect(prominentItem.height, greaterThan(regularItem.height + 16));
+    expect(prominentItem.width, greaterThan(regularItem.width));
+
     for (final label in <String>[
       'Beranda',
       'Bank Soal',
@@ -135,21 +156,10 @@ void main() {
       'Riwayat',
       'Pengaturan',
     ]) {
-      expect(
-        find.descendant(
-          of: find.byType(FloatingNavBar),
-          matching: find.text(label),
-        ),
-        findsOneWidget,
-      );
+      expect(navItem(label), findsOneWidget);
     }
 
-    Finder navItem(String label) => find.descendant(
-      of: find.byType(FloatingNavBar),
-      matching: find.text(label),
-    );
-
-    await tester.tap(find.byTooltip('Pengaturan'));
+    await tester.tap(navItem('Pengaturan'));
     await tester.pumpAndSettle();
     expect(find.text('Tema tampilan'), findsOneWidget);
     expect(find.textContaining('Versi '), findsOneWidget);

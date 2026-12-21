@@ -35,6 +35,7 @@ class _MainShellState extends State<MainShell> {
       label: 'Latihan',
       icon: Icons.school_outlined,
       activeIcon: Icons.school_rounded,
+      prominent: true,
     ),
     NavDestination(
       label: 'Riwayat',
@@ -92,7 +93,6 @@ class _MainShellState extends State<MainShell> {
               onOpenBank: _openBank,
               onOpenPractice: () => _selectTab(NavigationProvider.practiceTab),
               onOpenHistory: () => _selectTab(NavigationProvider.historyTab),
-              onOpenSettings: () => _selectTab(NavigationProvider.settingsTab),
             ),
             QuestionBankScreen(key: _questionBankKey, embedded: true),
             PracticeScreen(key: _practiceKey, embedded: true),

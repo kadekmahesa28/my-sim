@@ -34,13 +34,11 @@ class HomeScreen extends StatefulWidget {
     this.onOpenBank,
     this.onOpenPractice,
     this.onOpenHistory,
-    this.onOpenSettings,
   });
 
   final ValueChanged<QuestionCategory?>? onOpenBank;
   final VoidCallback? onOpenPractice;
   final VoidCallback? onOpenHistory;
-  final VoidCallback? onOpenSettings;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -95,15 +93,6 @@ class _HomeScreenState extends State<HomeScreen> {
     Navigator.of(context).pushNamed(AppRoutes.history);
   }
 
-  void _openSettings() {
-    final callback = widget.onOpenSettings;
-    if (callback != null) {
-      callback();
-      return;
-    }
-    Navigator.of(context).pushNamed(AppRoutes.settings);
-  }
-
   void _openHistoryResult(ExamResult result) {
     Navigator.of(context).pushNamed(
       AppRoutes.examResult,
@@ -156,12 +145,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       : 'Gunakan tema gelap',
                   onPressed: () =>
                       themeProvider.toggle(Theme.of(context).brightness),
-                ),
-                const SizedBox(width: 8),
-                NeuIconButton(
-                  icon: Icons.settings_rounded,
-                  tooltip: 'Pengaturan',
-                  onPressed: _openSettings,
                 ),
               ],
             ),
