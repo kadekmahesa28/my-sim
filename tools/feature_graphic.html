@@ -55,9 +55,7 @@
     box-shadow: inset 6px 6px 16px rgba(163,177,198,0.9), inset -6px -6px 16px #FFFFFF;
     display: flex; align-items: center; justify-content: center; position: relative;
   }
-  .letter { font-size: 140px; font-weight: 800; color: #4F5BD5; line-height: 1; transform: translateY(-8px); letter-spacing: -6px; }
-  .road { position: absolute; bottom: 42px; width: 42px; height: 7px; border-radius: 4px; background: #4F5BD5; opacity: 0.9; }
-  .road::after { content:''; position:absolute; left:15px; top:13px; width:12px; height:7px; border-radius:4px; background:#4F5BD5; opacity:.45; }
+  .wheel { width: 151px; height: 151px; filter: drop-shadow(2px 3px 4px rgba(163,177,198,0.5)); }
 </style>
 </head>
 <body>
@@ -76,8 +74,14 @@
     <div class="right">
       <div class="hero">
         <div class="disc">
-          <div class="letter">S</div>
-          <div class="road"></div>
+          <svg class="wheel" viewBox="38 38 244 244" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="68" y="142" width="54" height="36" rx="18" fill="#4F5BD5"/>
+            <rect x="198" y="142" width="54" height="36" rx="18" fill="#4F5BD5"/>
+            <rect x="142" y="198" width="36" height="54" rx="18" fill="#4F5BD5"/>
+            <circle cx="160" cy="160" r="56" fill="#4F5BD5"/>
+            <path d="M137 160 L154 177 L184 144" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="160" cy="160" r="104" stroke="#4F5BD5" stroke-width="36"/>
+          </svg>
         </div>
       </div>
     </div>

@@ -3,19 +3,11 @@
 <head>
 <meta charset="utf-8">
 <style>
-  @font-face {
-    font-family: 'PlusJakarta';
-    src: url('file:///C:/PemogramanMobile/MySIM/assets/fonts/PlusJakartaSans-800.ttf') format('truetype');
-    font-weight: 800;
-  }
   html, body {
     margin: 0; padding: 0; width: 1024px; height: 1024px; overflow: hidden;
     background: transparent;
   }
-  body {
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'PlusJakarta', 'Segoe UI', sans-serif;
-  }
+  body { display: flex; align-items: center; justify-content: center; }
   .tile {
     width: 600px; height: 600px; border-radius: 160px; background: #E4EBF5;
     box-shadow: -22px -22px 50px #FFFFFF, 26px 26px 54px rgba(163, 177, 198, 0.75);
@@ -25,27 +17,22 @@
     width: 410px; height: 410px; border-radius: 50%; background: #E4EBF5;
     box-shadow: inset 10px 10px 24px rgba(163, 177, 198, 0.92),
                 inset -10px -10px 24px #FFFFFF;
-    position: relative; display: flex; align-items: center; justify-content: center;
+    display: flex; align-items: center; justify-content: center;
   }
-  .letter {
-    font-size: 300px; font-weight: 800; color: #4F5BD5; line-height: 1;
-    transform: translateY(-16px); letter-spacing: -10px; margin-left: -8px;
-  }
-  .road {
-    position: absolute; bottom: 92px; width: 88px; height: 13px;
-    border-radius: 7px; background: #4F5BD5; opacity: 0.9;
-  }
-  .road::after {
-    content: ''; position: absolute; left: 31px; top: 26px; width: 26px; height: 13px;
-    border-radius: 7px; background: #4F5BD5; opacity: 0.45;
-  }
+  .wheel { width: 326px; height: 326px; filter: drop-shadow(5px 6px 7px rgba(163,177,198,0.5)); }
 </style>
 </head>
 <body>
   <div class="tile">
     <div class="disc">
-      <div class="letter">S</div>
-      <div class="road"></div>
+      <svg class="wheel" viewBox="38 38 244 244" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="68" y="142" width="54" height="36" rx="18" fill="#4F5BD5"/>
+        <rect x="198" y="142" width="54" height="36" rx="18" fill="#4F5BD5"/>
+        <rect x="142" y="198" width="36" height="54" rx="18" fill="#4F5BD5"/>
+        <circle cx="160" cy="160" r="56" fill="#4F5BD5"/>
+        <path d="M137 160 L154 177 L184 144" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="160" cy="160" r="104" stroke="#4F5BD5" stroke-width="36"/>
+      </svg>
     </div>
   </div>
 </body>
