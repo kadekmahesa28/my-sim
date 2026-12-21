@@ -21,15 +21,20 @@ import '../widgets/neu/neu_top_bar.dart';
 import '../widgets/state_views.dart';
 
 class QuestionBankScreen extends StatefulWidget {
-  const QuestionBankScreen({super.key, this.initialCategory});
+  const QuestionBankScreen({
+    super.key,
+    this.initialCategory,
+    this.embedded = false,
+  });
 
   final QuestionCategory? initialCategory;
+  final bool embedded;
 
   @override
-  State<QuestionBankScreen> createState() => _QuestionBankScreenState();
+  State<QuestionBankScreen> createState() => QuestionBankScreenState();
 }
 
-class _QuestionBankScreenState extends State<QuestionBankScreen> {
+class QuestionBankScreenState extends State<QuestionBankScreen> {
   late final TextEditingController _searchController = TextEditingController();
 
   @override
@@ -41,10 +46,15 @@ class _QuestionBankScreenState extends State<QuestionBankScreen> {
       if (provider.state == LoadState.idle) {
         provider.load();
       }
-      provider.setFilter(widget.initialCategory);
-      provider.setQuery('');
-      _searchController.clear();
+      selectCategory(widget.initialCategory);
     });
+  }
+
+  void selectCategory(QuestionCategory? category) {
+    final provider = context.read<QuestionProvider>();
+    provider.setFilter(category);
+    provider.setQuery('');
+    _searchController.clear();
   }
 
   @override
@@ -111,7 +121,7 @@ class _QuestionBankScreenState extends State<QuestionBankScreen> {
       body: SafeArea(
         child: Column(
           children: <Widget>[
-            const NeuTopBar(title: 'Bank Soal'),
+            NeuTopBar(title: 'Bank Soal', showBack: !widget.embedded),
             Expanded(
               child: Column(
                 children: <Widget>[

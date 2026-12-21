@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'app_routes.dart';
 import 'providers/exam_provider.dart';
 import 'providers/history_provider.dart';
+import 'providers/navigation_provider.dart';
 import 'providers/practice_provider.dart';
 import 'providers/question_provider.dart';
 import 'providers/theme_provider.dart';
@@ -59,6 +60,9 @@ class SimTeoriApp extends StatelessWidget {
         ),
         ChangeNotifierProvider<PracticeProvider>(
           create: (_) => PracticeProvider(),
+        ),
+        ChangeNotifierProvider<NavigationProvider>(
+          create: (_) => NavigationProvider(),
         ),
       ],
       child: Consumer<ThemeProvider>(

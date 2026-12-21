@@ -13,17 +13,19 @@ import 'package:simteori/models/question.dart';
 import 'package:simteori/models/route_args.dart';
 import 'package:simteori/providers/exam_provider.dart';
 import 'package:simteori/providers/history_provider.dart';
+import 'package:simteori/providers/navigation_provider.dart';
 import 'package:simteori/providers/practice_provider.dart';
 import 'package:simteori/providers/question_provider.dart';
 import 'package:simteori/providers/theme_provider.dart';
 import 'package:simteori/screens/exam_screen.dart';
 import 'package:simteori/screens/history_screen.dart';
-import 'package:simteori/screens/home_screen.dart';
+import 'package:simteori/screens/main_shell.dart';
 import 'package:simteori/screens/practice_screen.dart';
 import 'package:simteori/screens/question_bank_screen.dart';
 import 'package:simteori/screens/question_form_screen.dart';
 import 'package:simteori/screens/result_screen.dart';
 import 'package:simteori/screens/review_screen.dart';
+import 'package:simteori/screens/settings_screen.dart';
 import 'package:simteori/services/seed_questions.dart';
 import 'package:simteori/theme/app_theme.dart';
 import 'package:simteori/widgets/neu/neu_option_tile.dart';
@@ -190,6 +192,9 @@ Widget _app({
         ChangeNotifierProvider<PracticeProvider>(
           create: (_) => PracticeProvider(),
         ),
+        ChangeNotifierProvider<NavigationProvider>(
+          create: (_) => NavigationProvider(),
+        ),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -290,9 +295,20 @@ void main() {
     await _captureBoth(
       tester,
       'beranda',
-      (_) => const HomeScreen(),
+      (_) => const MainShell(),
       FakeQuestionRepository(questions),
       homeRepo,
+    );
+
+    // Pengaturan
+    final settingsRepo = FakeResultRepository()
+      ..results.addAll(_historyResults());
+    await _captureBoth(
+      tester,
+      'pengaturan',
+      (_) => const SettingsScreen(embedded: true),
+      FakeQuestionRepository(questions),
+      settingsRepo,
     );
 
     // Bank Soal
@@ -426,9 +442,12 @@ void main() {
       practiceContext,
       listen: false,
     );
-    await tester.tap(
-      find.byType(NeuOptionTile).at(practice.currentQuestion!.correctIndex),
-    );
+    await tester.drag(find.byType(ListView).last, const Offset(0, -400));
+    await _settle(tester);
+    final correctOption = practice.currentQuestion!.correctIndex;
+    await tester.ensureVisible(find.byType(NeuOptionTile).at(correctOption));
+    await _settle(tester);
+    await tester.tap(find.byType(NeuOptionTile).at(correctOption));
     await _settle(tester);
     await tester.drag(find.byType(ListView).last, const Offset(0, -220));
     await _settle(tester);
@@ -447,9 +466,14 @@ void main() {
     await _settle(tester);
     practiceContext = tester.element(find.byType(PracticeScreen));
     practice = Provider.of<PracticeProvider>(practiceContext, listen: false);
-    await tester.tap(
-      find.byType(NeuOptionTile).at(practice.currentQuestion!.correctIndex),
+    await tester.drag(find.byType(ListView).last, const Offset(0, -400));
+    await _settle(tester);
+    final darkCorrectOption = practice.currentQuestion!.correctIndex;
+    await tester.ensureVisible(
+      find.byType(NeuOptionTile).at(darkCorrectOption),
     );
+    await _settle(tester);
+    await tester.tap(find.byType(NeuOptionTile).at(darkCorrectOption));
     await _settle(tester);
     await tester.drag(find.byType(ListView).last, const Offset(0, -220));
     await _settle(tester);

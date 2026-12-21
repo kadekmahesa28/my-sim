@@ -1,8 +1,15 @@
 # SimTeori — Simulasi Ujian Teori SIM
 
+<p align="center">
+  <a href="https://github.com/kadekmahesa28/my-sim/releases/download/v1.0.0/SimTeori-1.0.0-release.apk">
+    <img src="https://img.shields.io/badge/Download%20APK-v1.0.0-4F5BD5?style=for-the-badge&logo=android&logoColor=white" alt="Download APK SimTeori v1.0.0">
+  </a>
+</p>
+
 Aplikasi latihan ujian teori SIM yang bekerja **offline**. Pengguna dapat mengelola
 bank soal, menjalankan simulasi 30 soal dengan timer 30 menit, membaca pembahasan,
-dan melihat riwayat skor. Tersedia mode latihan per kategori tanpa timer.
+dan melihat riwayat skor. Tersedia mode latihan per kategori tanpa timer, bottom
+navigation melayang, serta halaman Pengaturan (tema, versi, aturan, hapus riwayat).
 
 | Item | Nilai |
 |---|---|
@@ -15,7 +22,7 @@ dan melihat riwayat skor. Tersedia mode latihan per kategori tanpa timer.
 | Package | `com.simteori.app` |
 | Versi | 1.0.0+1 |
 
-> Isi placeholder `<NAMA MAHASISWA>`, `<NIM>`, link APK, dan video demo sebelum
+> Isi placeholder `<NAMA MAHASISWA>`, `<NIM>`, dan `<link video>` sebelum
 > dikumpulkan.
 
 ## Fitur
@@ -31,10 +38,13 @@ dan melihat riwayat skor. Tersedia mode latihan per kategori tanpa timer.
 - Riwayat skor persisten + statistik (percobaan, skor terbaik, rata-rata, lulus).
 - Empty/loading/error state, dialog konfirmasi, SnackBar.
 - Light & dark mode dengan tema neumorphism.
+- Bottom navigation melayang: Beranda, Bank Soal, Latihan, Riwayat, Pengaturan.
 
 **Bonus**
 - Latihan per kategori tanpa timer, pembahasan langsung setelah menjawab.
-- Toggle tema (Sistem/Terang/Gelap) yang tersimpan.
+- Halaman Pengaturan: pilihan tema (Sistem/Terang/Gelap), versi aplikasi, aturan
+  simulasi, info penyimpanan offline, dan hapus semua riwayat skor.
+- Toggle tema cepat di Beranda dan tema tersimpan permanen.
 
 ## Aturan Bisnis
 
@@ -68,8 +78,9 @@ flutter build appbundle --release  # AAB untuk Play Store (setelah keystore disi
 ```
 
 Output APK: `build/app/outputs/flutter-apk/app-release.apk`
-APK uji siap pasang: `dist/SimTeori-1.0.0-release.apk` (debug-signed, untuk
-pengujian di HP — bukan untuk diunggah ke Play Store).
+APK uji siap pasang: [GitHub Releases v1.0.0](https://github.com/kadekmahesa28/my-sim/releases/download/v1.0.0/SimTeori-1.0.0-release.apk)
+(salinan lokal: `dist/SimTeori-1.0.0-release.apk`; debug-signed, untuk pengujian
+di HP — bukan untuk diunggah ke Play Store).
 Output AAB: `build/app/outputs/bundle/release/app-release.aab`
 
 Signing Play Store dibaca dari `android/key.properties` (gitignored). Tanpa file
@@ -85,9 +96,9 @@ lib/
 ├── models/                   # Question, ExamResult, AnswerRecord, argumen rute
 ├── logic/                    # Dart murni: aturan, generator, skor, timer, validator
 ├── services/                 # sqflite, repository, seed 38 soal
-├── providers/                # question, exam, history, practice, theme
-├── screens/                  # S1–S10
-├── widgets/                  # state views, kategori, komponen neu
+├── providers/                # question, exam, history, practice, theme, navigation
+├── screens/                  # main shell + S1–S10 + Pengaturan
+├── widgets/                  # state views, kategori, floating nav, komponen neu
 └── theme/                    # palet, bayangan, radius, spasi, teks, tema
 test/                         # test logic/model + provider + smoke test layar
 ```
@@ -112,6 +123,8 @@ Semua screenshot diambil dari UI aplikasi (1080×1920), light & dark.
 | ![Pembahasan](docs/screenshots/pembahasan-light.png) | ![Riwayat](docs/screenshots/riwayat-light.png) |
 | **Form Soal** | **Latihan per Kategori** |
 | ![Form Soal](docs/screenshots/form-soal-light.png) | ![Latihan](docs/screenshots/latihan-light.png) |
+| **Pengaturan** | **Beranda (mode gelap)** |
+| ![Pengaturan](docs/screenshots/pengaturan-light.png) | ![Beranda gelap](docs/screenshots/beranda-dark.png) |
 
 Bottom sheet daftar soal: [light](docs/screenshots/daftar-soal-light.png) ·
 [dark](docs/screenshots/daftar-soal-dark.png). Semua versi gelap tersedia di
@@ -119,7 +132,8 @@ Bottom sheet daftar soal: [light](docs/screenshots/daftar-soal-light.png) ·
 
 ## Tautan
 
-- APK release: `<link GitHub Releases>`
+- APK release: [SimTeori-1.0.0-release.apk](https://github.com/kadekmahesa28/my-sim/releases/download/v1.0.0/SimTeori-1.0.0-release.apk)
+- Repositori: [github.com/kadekmahesa28/my-sim](https://github.com/kadekmahesa28/my-sim)
 - Video demo: `<link video>`
 - Kebijakan privasi: `docs/privacy-policy.md`
 - Panduan Play Store: `docs/PLAYSTORE.md`

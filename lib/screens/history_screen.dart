@@ -21,7 +21,9 @@ import '../widgets/neu/neu_top_bar.dart';
 import '../widgets/state_views.dart';
 
 class HistoryScreen extends StatefulWidget {
-  const HistoryScreen({super.key});
+  const HistoryScreen({super.key, this.embedded = false});
+
+  final bool embedded;
 
   @override
   State<HistoryScreen> createState() => _HistoryScreenState();
@@ -109,6 +111,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
           children: <Widget>[
             NeuTopBar(
               title: 'Riwayat Skor',
+              showBack: !widget.embedded,
               actions: provider.results.isEmpty
                   ? const <Widget>[]
                   : <Widget>[

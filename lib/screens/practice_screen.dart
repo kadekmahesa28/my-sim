@@ -22,13 +22,15 @@ import '../widgets/neu/neu_top_bar.dart';
 import '../widgets/state_views.dart';
 
 class PracticeScreen extends StatefulWidget {
-  const PracticeScreen({super.key});
+  const PracticeScreen({super.key, this.embedded = false});
+
+  final bool embedded;
 
   @override
-  State<PracticeScreen> createState() => _PracticeScreenState();
+  State<PracticeScreen> createState() => PracticeScreenState();
 }
 
-class _PracticeScreenState extends State<PracticeScreen> {
+class PracticeScreenState extends State<PracticeScreen> {
   @override
   void initState() {
     super.initState();
@@ -54,9 +56,10 @@ class _PracticeScreenState extends State<PracticeScreen> {
     }
   }
 
-  Future<void> _handlePlayBack() async {
+  Future<void> handleBack() async {
     final practice = context.read<PracticeProvider>();
-    if (practice.currentIndex == 0 && !practice.isAnswered) {
+    if (practice.finished ||
+        (practice.currentIndex == 0 && !practice.isAnswered)) {
       practice.reset();
       return;
     }
@@ -92,7 +95,10 @@ class _PracticeScreenState extends State<PracticeScreen> {
       body: SafeArea(
         child: Column(
           children: <Widget>[
-            const NeuTopBar(title: 'Latihan per Kategori'),
+            NeuTopBar(
+              title: 'Latihan per Kategori',
+              showBack: !widget.embedded,
+            ),
             Expanded(
               child:
                   questions.state == LoadState.loading &&
@@ -164,10 +170,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
       body: SafeArea(
         child: Column(
           children: <Widget>[
-            NeuTopBar(
-              title: 'Latihan · ${category.label}',
-              onBack: _handlePlayBack,
-            ),
+            NeuTopBar(title: 'Latihan · ${category.label}', onBack: handleBack),
             Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: AppSpacing.screenPadding,

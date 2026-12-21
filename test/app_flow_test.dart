@@ -64,11 +64,17 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('SimTeori'), findsOneWidget);
+    expect(find.text('Simulasi Ujian'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Skor terakhir'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     expect(find.text('Skor terakhir'), findsOneWidget);
     expect(find.text('TIDAK LULUS'), findsWidgets);
 
-    await tester.drag(find.byType(ListView).first, const Offset(0, -600));
-    await tester.pumpAndSettle();
     await tester.tap(find.text('Riwayat'));
     await tester.pumpAndSettle();
 

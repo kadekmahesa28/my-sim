@@ -6,6 +6,7 @@ import '../app_routes.dart';
 import '../logic/exam_rules.dart';
 import '../models/route_args.dart';
 import '../providers/exam_provider.dart';
+import '../providers/navigation_provider.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../widgets/category_chip.dart';
@@ -162,6 +163,7 @@ class _ExamScreenState extends State<ExamScreen> {
     if (!confirmed || !mounted) return;
 
     provider.cancel();
+    context.selectNavigationTab(NavigationProvider.homeTab);
     Navigator.of(context).popUntil((route) => route.isFirst);
   }
 

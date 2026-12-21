@@ -11,6 +11,7 @@ import '../models/question.dart';
 import '../models/route_args.dart';
 import '../providers/history_provider.dart';
 import '../providers/load_state.dart';
+import '../providers/navigation_provider.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/neu_shadows.dart';
@@ -48,11 +49,16 @@ class _ResultScreenState extends State<ResultScreen> {
     });
   }
 
+  void _goHome() {
+    context.selectNavigationTab(NavigationProvider.homeTab);
+    Navigator.of(context).popUntil((route) => route.isFirst);
+  }
+
   void _handleBack() {
     if (widget.args.fromHistory) {
       Navigator.of(context).pop();
     } else {
-      Navigator.of(context).popUntil((route) => route.isFirst);
+      _goHome();
     }
   }
 
@@ -170,9 +176,7 @@ class _ResultScreenState extends State<ResultScreen> {
                     label: 'Kembali ke Beranda',
                     variant: NeuButtonVariant.ghost,
                     expand: true,
-                    onPressed: () =>
-                        Navigator.of(context)
-                            .popUntil((route) => route.isFirst),
+                    onPressed: _goHome,
                   ),
                 ],
               ),

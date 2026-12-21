@@ -14,19 +14,33 @@ import '../providers/theme_provider.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_radius.dart';
 import '../theme/app_spacing.dart';
+import '../theme/app_text_theme.dart';
 import '../theme/neu_shadows.dart';
 import '../widgets/category_chip.dart';
 import '../widgets/neu/neu_button.dart';
 import '../widgets/neu/neu_card.dart';
-import '../widgets/neu/neu_chip.dart';
 import '../widgets/neu/neu_icon_badge.dart';
 import '../widgets/neu/neu_icon_button.dart';
+import '../widgets/neu/neu_inset.dart';
+import '../widgets/neu/neu_pressable.dart';
 import '../widgets/neu/neu_progress_ring.dart';
 import '../widgets/neu/neu_status_badge.dart';
+import '../widgets/neu/neu_surface.dart';
 import '../widgets/state_views.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({
+    super.key,
+    this.onOpenBank,
+    this.onOpenPractice,
+    this.onOpenHistory,
+    this.onOpenSettings,
+  });
+
+  final ValueChanged<QuestionCategory?>? onOpenBank;
+  final VoidCallback? onOpenPractice;
+  final VoidCallback? onOpenHistory;
+  final VoidCallback? onOpenSettings;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -54,8 +68,40 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _openBank([QuestionCategory? category]) {
+    final callback = widget.onOpenBank;
+    if (callback != null) {
+      callback(category);
+      return;
+    }
     Navigator.of(context)
         .pushNamed(AppRoutes.questionBank, arguments: category);
+  }
+
+  void _openPractice() {
+    final callback = widget.onOpenPractice;
+    if (callback != null) {
+      callback();
+      return;
+    }
+    Navigator.of(context).pushNamed(AppRoutes.practice);
+  }
+
+  void _openHistory() {
+    final callback = widget.onOpenHistory;
+    if (callback != null) {
+      callback();
+      return;
+    }
+    Navigator.of(context).pushNamed(AppRoutes.history);
+  }
+
+  void _openSettings() {
+    final callback = widget.onOpenSettings;
+    if (callback != null) {
+      callback();
+      return;
+    }
+    Navigator.of(context).pushNamed(AppRoutes.settings);
   }
 
   void _openHistoryResult(ExamResult result) {
@@ -65,116 +111,13 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Future<void> _showSettings() {
-    final themeProvider = context.read<ThemeProvider>();
-    return showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (sheetContext) {
-        return Consumer<ThemeProvider>(
-          builder: (context, provider, _) {
-            final palette = context.palette;
-            final textTheme = Theme.of(context).textTheme;
-
-            return SafeArea(
-              top: false,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: palette.background,
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(AppRadius.xl),
-                  ),
-                ),
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Center(
-                      child: Container(
-                        width: 40,
-                        height: 5,
-                        decoration: BoxDecoration(
-                          color: palette.surfaceDeep,
-                          borderRadius: BorderRadius.circular(3),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    Row(
-                      children: <Widget>[
-                        Expanded(
-                          child: Text(
-                            'Pengaturan',
-                            style: textTheme.titleLarge,
-                          ),
-                        ),
-                        NeuIconButton(
-                          icon: Icons.close_rounded,
-                          tooltip: 'Tutup pengaturan',
-                          onPressed: () => Navigator.of(sheetContext).pop(),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 20),
-                    Text(
-                      'Tema tampilan',
-                      style: textTheme.labelMedium?.copyWith(
-                        color: palette.textSecondary,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
-                      children: <Widget>[
-                        for (final option in <ThemeMode, String>{
-                          ThemeMode.system: 'Sistem',
-                          ThemeMode.light: 'Terang',
-                          ThemeMode.dark: 'Gelap',
-                        }.entries)
-                          NeuChip(
-                            label: option.value,
-                            selected: provider.mode == option.key,
-                            onTap: () => themeProvider.setMode(option.key),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 24),
-                    NeuCard(
-                      depth: NeuDepth.sm,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text('SimTeori 1.0.0', style: textTheme.titleMedium),
-                          const SizedBox(height: 6),
-                          Text(
-                            'Aplikasi latihan ujian teori SIM yang bekerja '
-                            'offline. Tidak mengumpulkan data pribadi.',
-                            style: textTheme.bodyMedium?.copyWith(
-                              color: palette.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final questionProvider = context.watch<QuestionProvider>();
     final historyProvider = context.watch<HistoryProvider>();
     final themeProvider = context.watch<ThemeProvider>();
     final palette = context.palette;
+    final textTheme = Theme.of(context).textTheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
@@ -195,14 +138,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: <Widget>[
                       Text(
                         'Siap latihan hari ini?',
-                        style: Theme.of(context).textTheme.bodyMedium
-                            ?.copyWith(color: palette.textSecondary),
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: palette.textSecondary,
+                        ),
                       ),
                       const SizedBox(height: 2),
-                      Text(
-                        'SimTeori',
-                        style: Theme.of(context).textTheme.headlineMedium,
-                      ),
+                      Text('SimTeori', style: textTheme.headlineMedium),
                     ],
                   ),
                 ),
@@ -215,6 +156,12 @@ class _HomeScreenState extends State<HomeScreen> {
                       : 'Gunakan tema gelap',
                   onPressed: () =>
                       themeProvider.toggle(Theme.of(context).brightness),
+                ),
+                const SizedBox(width: 8),
+                NeuIconButton(
+                  icon: Icons.settings_rounded,
+                  tooltip: 'Pengaturan',
+                  onPressed: _openSettings,
                 ),
               ],
             ),
@@ -238,10 +185,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 onStart: _openExamIntro,
               ),
               const SizedBox(height: AppSpacing.cardGap),
-              Text(
-                'Kategori soal',
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
+              Text('Kategori soal', style: textTheme.titleMedium),
               const SizedBox(height: 12),
               if (questionProvider.state == LoadState.loading &&
                   questionProvider.questions.isEmpty)
@@ -267,61 +211,25 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
               const SizedBox(height: AppSpacing.cardGap),
+              _PracticeBanner(onTap: _openPractice),
+              const SizedBox(height: AppSpacing.cardGap),
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: Text('Perkembangan', style: textTheme.titleMedium),
+                  ),
+                  _SectionAction(
+                    label: 'Lihat riwayat',
+                    semanticLabel: 'Lihat riwayat skor',
+                    onTap: _openHistory,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
               _LastScoreSection(
                 historyProvider: historyProvider,
                 onStart: _openExamIntro,
                 onOpenResult: _openHistoryResult,
-              ),
-              const SizedBox(height: AppSpacing.cardGap),
-              Text('Menu', style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: 12),
-              LayoutBuilder(
-                builder: (context, constraints) {
-                  final width = (constraints.maxWidth - 16) / 2;
-                  return Wrap(
-                    spacing: 16,
-                    runSpacing: 16,
-                    children: <Widget>[
-                      SizedBox(
-                        width: width,
-                        child: _MenuCard(
-                          icon: Icons.quiz_rounded,
-                          label: 'Bank Soal',
-                          onTap: _openBank,
-                        ),
-                      ),
-                      SizedBox(
-                        width: width,
-                        child: _MenuCard(
-                          icon: Icons.history_rounded,
-                          label: 'Riwayat',
-                          onTap: () =>
-                              Navigator.of(context)
-                                  .pushNamed(AppRoutes.history),
-                        ),
-                      ),
-                      SizedBox(
-                        width: width,
-                        child: _MenuCard(
-                          icon: Icons.school_rounded,
-                          label: 'Latihan per Kategori',
-                          subtitle: 'Bonus',
-                          onTap: () =>
-                              Navigator.of(context)
-                                  .pushNamed(AppRoutes.practice),
-                        ),
-                      ),
-                      SizedBox(
-                        width: width,
-                        child: _MenuCard(
-                          icon: Icons.settings_rounded,
-                          label: 'Pengaturan',
-                          onTap: _showSettings,
-                        ),
-                      ),
-                    ],
-                  );
-                },
               ),
             ],
           ],
@@ -343,7 +251,13 @@ class _HeroSection extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final readiness = questionProvider.readiness;
     final loaded = questionProvider.state == LoadState.loaded;
+    final loading =
+        (questionProvider.state == LoadState.loading ||
+            questionProvider.state == LoadState.idle) &&
+        questionProvider.questions.isEmpty;
     final showWarning = loaded && !readiness.canStart;
+    final total = ExamRules.totalQuestions;
+    final minCorrect = ExamRules.minCorrectToPass(total);
 
     final shortageLabel = readiness.shortages.entries
         .map((entry) => '${entry.key.label} kurang ${entry.value}')
@@ -359,18 +273,18 @@ class _HeroSection extends StatelessWidget {
             children: <Widget>[
               const NeuIconBadge(
                 icon: Icons.assignment_rounded,
-                size: 48,
-                iconSize: 24,
+                size: 52,
+                iconSize: 26,
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    Text('Simulasi Ujian', style: textTheme.titleMedium),
+                    Text('Simulasi Ujian', style: textTheme.titleLarge),
                     const SizedBox(height: 2),
                     Text(
-                      'Latihan teori SIM',
+                      'Ujian teori SIM dengan timer',
                       style: textTheme.bodySmall?.copyWith(
                         color: palette.textSecondary,
                       ),
@@ -380,38 +294,56 @@ class _HeroSection extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 16),
-          Text(
-            '${ExamRules.totalQuestions} soal · ${ExamRules.durationMinutes} '
-            'menit · lulus ≥ ${ExamRules.minCorrectToPass(ExamRules.totalQuestions)} benar',
-            style: textTheme.bodySmall?.copyWith(
-              color: palette.textSecondary,
-              fontSize: 13,
-            ),
+          const SizedBox(height: 18),
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: _HeroStat(
+                  icon: Icons.quiz_rounded,
+                  value: '$total',
+                  label: 'Soal',
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _HeroStat(
+                  icon: Icons.timer_rounded,
+                  value: '${ExamRules.durationMinutes}',
+                  label: 'Menit',
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _HeroStat(
+                  icon: Icons.verified_rounded,
+                  value: '≥ $minCorrect',
+                  label: 'Benar',
+                ),
+              ),
+            ],
           ),
-          if (showWarning) ...<Widget>[
-            const SizedBox(height: 10),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Icon(
-                  Icons.warning_amber_rounded,
-                  size: 18,
-                  color: palette.warning,
-                ),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: Text(
-                    'Soal belum cukup: $shortageLabel',
-                    style: textTheme.bodySmall?.copyWith(
-                      color: palette.warning,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ],
+          const SizedBox(height: 14),
+          if (loading)
+            _HeroNote(
+              icon: Icons.hourglass_top_rounded,
+              color: palette.textSecondary,
+              text: 'Menyiapkan bank soal…',
+            )
+          else if (showWarning)
+            _HeroNote(
+              icon: Icons.warning_amber_rounded,
+              color: palette.warning,
+              text: 'Soal belum cukup: $shortageLabel',
+              emphasize: true,
+            )
+          else if (loaded)
+            _HeroNote(
+              icon: Icons.check_circle_rounded,
+              color: palette.success,
+              text:
+                  'Bank soal siap · ${questionProvider.totalCount} soal '
+                  'tersedia',
             ),
-          ],
           const SizedBox(height: 16),
           NeuButton(
             label: 'Mulai Simulasi',
@@ -422,6 +354,100 @@ class _HeroSection extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _HeroStat extends StatelessWidget {
+  const _HeroStat({
+    required this.icon,
+    required this.value,
+    required this.label,
+  });
+
+  final IconData icon;
+  final String value;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    final textTheme = Theme.of(context).textTheme;
+
+    return NeuSurface(
+      depth: NeuDepth.sm,
+      radius: AppRadius.md,
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+      child: Column(
+        children: <Widget>[
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Icon(icon, size: 15, color: palette.accent),
+              const SizedBox(width: 5),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    value,
+                    maxLines: 1,
+                    style: textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      fontFeatures: kTabularFigures,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 3),
+          Text(
+            label,
+            maxLines: 1,
+            style: textTheme.bodySmall?.copyWith(
+              color: palette.textSecondary,
+              fontSize: 11,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HeroNote extends StatelessWidget {
+  const _HeroNote({
+    required this.icon,
+    required this.color,
+    required this.text,
+    this.emphasize = false,
+  });
+
+  final IconData icon;
+  final Color color;
+  final String text;
+  final bool emphasize;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    final textTheme = Theme.of(context).textTheme;
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Icon(icon, size: 17, color: color),
+        const SizedBox(width: 7),
+        Expanded(
+          child: Text(
+            text,
+            style: textTheme.bodySmall?.copyWith(
+              color: emphasize ? color : palette.textSecondary,
+              fontWeight: emphasize ? FontWeight.w600 : FontWeight.w500,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -455,8 +481,8 @@ class _CategoryCard extends StatelessWidget {
           NeuIconBadge(
             icon: categoryIcon(category),
             color: color,
-            size: 40,
-            iconSize: 20,
+            size: 42,
+            iconSize: 21,
           ),
           const SizedBox(height: 8),
           Text(
@@ -499,6 +525,111 @@ class _CategoryCard extends StatelessWidget {
   }
 }
 
+class _PracticeBanner extends StatelessWidget {
+  const _PracticeBanner({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    final textTheme = Theme.of(context).textTheme;
+
+    return NeuCard(
+      padding: const EdgeInsets.all(16),
+      onTap: onTap,
+      semanticLabel: 'Latihan per Kategori, tanpa timer, pembahasan langsung',
+      child: Row(
+        children: <Widget>[
+          const NeuIconBadge(
+            icon: Icons.school_rounded,
+            size: 44,
+            iconSize: 22,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  'Latihan per Kategori',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.titleMedium?.copyWith(fontSize: 16),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'Bonus · tanpa timer dan pembahasan langsung',
+                  maxLines: 2,
+                  style: textTheme.bodySmall?.copyWith(
+                    color: palette.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Icon(Icons.chevron_right_rounded, color: palette.textSecondary),
+        ],
+      ),
+    );
+  }
+}
+
+class _SectionAction extends StatelessWidget {
+  const _SectionAction({
+    required this.label,
+    required this.onTap,
+    this.semanticLabel,
+  });
+
+  final String label;
+  final VoidCallback onTap;
+  final String? semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    final textTheme = Theme.of(context).textTheme;
+
+    return Semantics(
+      button: true,
+      label: semanticLabel ?? label,
+      onTap: onTap,
+      excludeSemantics: true,
+      child: NeuPressable(
+        onTap: onTap,
+        builder: (context, pressed) {
+          return Opacity(
+            opacity: pressed ? 0.55 : 1,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Text(
+                    label,
+                    style: textTheme.labelMedium?.copyWith(
+                      color: palette.accent,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(width: 2),
+                  Icon(
+                    Icons.chevron_right_rounded,
+                    size: 18,
+                    color: palette.accent,
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
 class _LastScoreSection extends StatelessWidget {
   const _LastScoreSection({
     required this.historyProvider,
@@ -515,28 +646,40 @@ class _LastScoreSection extends StatelessWidget {
     final palette = context.palette;
     final textTheme = Theme.of(context).textTheme;
 
-    if (historyProvider.state == LoadState.loading &&
-        historyProvider.results.isEmpty) {
+    final loading =
+        (historyProvider.state == LoadState.loading ||
+            historyProvider.state == LoadState.idle) &&
+        historyProvider.results.isEmpty;
+    if (loading) {
       return NeuCard(
         child: Row(
           children: <Widget>[
             Container(
-              width: 56,
-              height: 56,
+              width: 64,
+              height: 64,
               decoration: BoxDecoration(
                 color: palette.surfaceDeep,
                 shape: BoxShape.circle,
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: 14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text('Skor terakhir', style: textTheme.titleMedium),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 10),
                   Container(
-                    width: 120,
+                    width: 150,
+                    height: 12,
+                    decoration: BoxDecoration(
+                      color: palette.surfaceDeep,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    width: 100,
                     height: 12,
                     decoration: BoxDecoration(
                       color: palette.surfaceDeep,
@@ -554,13 +697,14 @@ class _LastScoreSection extends StatelessWidget {
     if (historyProvider.state == LoadState.error) {
       return NeuCard(
         onTap: historyProvider.load,
+        semanticLabel: 'Gagal memuat riwayat skor, coba lagi',
         child: Row(
           children: <Widget>[
             NeuIconBadge(
               icon: Icons.refresh_rounded,
               color: palette.danger,
-              size: 40,
-              iconSize: 20,
+              size: 42,
+              iconSize: 21,
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -587,8 +731,8 @@ class _LastScoreSection extends StatelessWidget {
           children: <Widget>[
             const NeuIconBadge(
               icon: Icons.insights_rounded,
-              size: 44,
-              iconSize: 22,
+              size: 46,
+              iconSize: 23,
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -598,7 +742,7 @@ class _LastScoreSection extends StatelessWidget {
                   Text('Skor terakhir', style: textTheme.titleMedium),
                   const SizedBox(height: 2),
                   Text(
-                    'Belum ada percobaan',
+                    'Belum ada percobaan. Mulai simulasi pertamamu.',
                     style: textTheme.bodySmall?.copyWith(
                       color: palette.textSecondary,
                     ),
@@ -606,48 +750,84 @@ class _LastScoreSection extends StatelessWidget {
                 ],
               ),
             ),
-            Text(
-              'Mulai sekarang',
-              style: textTheme.labelMedium?.copyWith(color: palette.accent),
-            ),
+            const SizedBox(width: 8),
+            Icon(Icons.chevron_right_rounded, color: palette.textSecondary),
           ],
         ),
       );
     }
 
+    final percentText = formatPercent(latest.scorePercent);
     return NeuCard(
       onTap: () => onOpenResult(latest),
       semanticLabel:
-          'Skor terakhir ${latest.scorePercent.toStringAsFixed(0)} persen',
-      child: Row(
+          'Skor terakhir $percentText, ${latest.correctCount} dari '
+          '${latest.totalQuestions} benar, '
+          '${latest.passed ? 'lulus' : 'tidak lulus'}',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          NeuProgressRing(
-            percent: latest.scorePercent,
-            size: 56,
-            semanticsLabel:
-                'Skor terakhir ${latest.scorePercent.toStringAsFixed(2)} persen',
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              NeuProgressRing(
+                percent: latest.scorePercent,
+                size: 64,
+                semanticsLabel: 'Skor terakhir $percentText',
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text('Skor terakhir', style: textTheme.titleMedium),
+                    const SizedBox(height: 2),
+                    Text(
+                      '${latest.correctCount}/${latest.totalQuestions} benar · '
+                      '${formatDateShort(latest.finishedAt)}',
+                      style: textTheme.bodySmall?.copyWith(
+                        color: palette.textSecondary,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    NeuStatusBadge(
+                      status: latest.passed
+                          ? NeuStatusKind.lulus
+                          : NeuStatusKind.tidakLulus,
+                      compact: true,
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          const SizedBox(height: 14),
+          NeuInset(
+            radius: AppRadius.md,
+            depth: NeuDepth.insetSm,
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+            child: Row(
               children: <Widget>[
-                Text('Skor terakhir', style: textTheme.titleMedium),
-                const SizedBox(height: 2),
-                Text(
-                  formatDateShort(latest.finishedAt),
-                  style: textTheme.bodySmall?.copyWith(
-                    color: palette.textSecondary,
+                Expanded(
+                  child: _MiniStat(
+                    value: '${historyProvider.attempts}',
+                    label: 'Percobaan',
+                  ),
+                ),
+                Expanded(
+                  child: _MiniStat(
+                    value: formatPercent(historyProvider.bestScore),
+                    label: 'Terbaik',
+                  ),
+                ),
+                Expanded(
+                  child: _MiniStat(
+                    value: formatPercent(historyProvider.averageScore),
+                    label: 'Rata-rata',
                   ),
                 ),
               ],
             ),
-          ),
-          NeuStatusBadge(
-            status: latest.passed
-                ? NeuStatusKind.lulus
-                : NeuStatusKind.tidakLulus,
-            compact: true,
           ),
         ],
       ),
@@ -655,55 +835,40 @@ class _LastScoreSection extends StatelessWidget {
   }
 }
 
-class _MenuCard extends StatelessWidget {
-  const _MenuCard({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-    this.subtitle,
-  });
+class _MiniStat extends StatelessWidget {
+  const _MiniStat({required this.value, required this.label});
 
-  final IconData icon;
+  final String value;
   final String label;
-  final VoidCallback onTap;
-  final String? subtitle;
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
     final textTheme = Theme.of(context).textTheme;
 
-    return NeuCard(
-      padding: const EdgeInsets.all(16),
-      onTap: onTap,
-      semanticLabel: label,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 76),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: <Widget>[
-            NeuIconBadge(icon: icon, size: 36, iconSize: 20),
-            const SizedBox(height: 10),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  label,
-                  style: textTheme.titleMedium?.copyWith(fontSize: 15),
-                ),
-                if (subtitle != null)
-                  Text(
-                    subtitle!,
-                    style: textTheme.bodySmall?.copyWith(
-                      color: palette.textMuted,
-                    ),
-                  ),
-              ],
+    return Column(
+      children: <Widget>[
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            value,
+            maxLines: 1,
+            style: textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+              fontFeatures: kTabularFigures,
             ),
-          ],
+          ),
         ),
-      ),
+        const SizedBox(height: 2),
+        Text(
+          label,
+          maxLines: 1,
+          style: textTheme.bodySmall?.copyWith(
+            color: palette.textSecondary,
+            fontSize: 11,
+          ),
+        ),
+      ],
     );
   }
 }

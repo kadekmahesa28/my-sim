@@ -6,6 +6,7 @@ import 'package:simteori/models/exam_result.dart';
 import 'package:simteori/models/route_args.dart';
 import 'package:simteori/providers/exam_provider.dart';
 import 'package:simteori/providers/history_provider.dart';
+import 'package:simteori/providers/navigation_provider.dart';
 import 'package:simteori/providers/practice_provider.dart';
 import 'package:simteori/providers/question_provider.dart';
 import 'package:simteori/providers/theme_provider.dart';
@@ -39,6 +40,9 @@ Widget _buildApp({
       ),
       ChangeNotifierProvider<PracticeProvider>(
         create: (_) => PracticeProvider(),
+      ),
+      ChangeNotifierProvider<NavigationProvider>(
+        create: (_) => NavigationProvider(),
       ),
     ],
     child: MaterialApp(
@@ -89,15 +93,22 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('SimTeori'), findsOneWidget);
-    expect(find.text('Skor terakhir'), findsOneWidget);
-    expect(find.text('LULUS'), findsWidgets);
+    expect(find.text('Simulasi Ujian'), findsOneWidget);
+    expect(find.text('Mulai Simulasi'), findsOneWidget);
     expect(tester.takeException(), isNull);
 
-    await tester.drag(find.byType(ListView).first, const Offset(0, -600));
+    await tester.scrollUntilVisible(
+      find.text('Skor terakhir'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pumpAndSettle();
 
-    expect(find.text('Bank Soal'), findsOneWidget);
-    expect(find.text('Pengaturan'), findsOneWidget);
+    expect(find.text('Perkembangan'), findsOneWidget);
+    expect(find.text('Lihat riwayat'), findsOneWidget);
+    expect(find.text('Skor terakhir'), findsOneWidget);
+    expect(find.text('LULUS'), findsWidgets);
+    expect(find.text('Menu'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
