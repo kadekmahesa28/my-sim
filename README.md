@@ -254,7 +254,7 @@ Tampilan aplikasi (1080×1920) dalam mode terang:
 </table>
 </details>
 
-Bottom sheet daftar soal: [mode terang](docs/screenshots/daftar-soal-light.png) · [mode gelap](docs/screenshots/daftar-soal-dark.png). Seluruh screenshot tersedia di [`docs/screenshots/`](docs/screenshots), dan checklist visual lengkap ada di [`DESIGN.md`](DESIGN.md) §13.
+Bottom sheet daftar soal: [mode terang](docs/screenshots/daftar-soal-light.png) · [mode gelap](docs/screenshots/daftar-soal-dark.png). Seluruh screenshot tersedia di [`docs/screenshots/`](docs/screenshots).
 
 ## Video Demo
 
@@ -281,7 +281,6 @@ Video demo memperlihatkan alur aplikasi dari awal sampai akhir:
 - **Video demo:** _menyusul_
 - **Kebijakan privasi:** [`docs/privacy-policy.md`](docs/privacy-policy.md)
 - **Panduan Play Store:** [`docs/PLAYSTORE.md`](docs/PLAYSTORE.md)
-- **Desain & PRD:** [`DESIGN.md`](DESIGN.md) · [`PRD.md`](PRD.md)
 
 ## Lisensi Aset
 
